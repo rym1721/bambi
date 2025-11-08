@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>instagram.exe — Girl belong to Tony Soprano (yeah!!)</title>
+
+  <!-- Poppins для цифр -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+:root{
+      --bg: #0f0f0f;
+      --window: #141414;
+      --menu: #141414;
+      --border: #141414;
+      --muted: #000000;   /* 2 текст в посте */
+    }
+
+    /* базовая сетка */
+    html,body{height:100%;margin:0;}
+  body {
+  --bg: #1a2b3a;        /*  Общий фон страницы */
+  --window: #d4a72c;    /*  Основной фон поста / окна */
+  --title: #c99a2a;     
+  --menu: #2e4c68;      /*  песня */
+  --border: #2e4c74;    /*  Обводка элементов */
+  --text: #000000;     
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px;
+  box-sizing: border-box;
+}
+
+    html,body{height:100%;margin:0;}
+    body{
+      background:var(--bg);
+      font-family: "Courier New", monospace;
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px 10px;
+      box-sizing:border-box;
+    }
+  .window {
+  width: 400px;
+  height: 100vh;         /* на весь экран */
+  background: radial-gradient(circle at 30% 40%, #fad977 0%, #bb8924 60%, #864b0b 100%);
+  border: 2px solid var(--border);
+  box-shadow: 0 0 15px rgba(0,0,0,.7);
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;               /* занимает всё пространство */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+    .titlebar {
+      background: #2e4c68;   /*instagram.exe*/
+      padding: 5px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    .titlebar .left{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .titlebar .title{ font-size:14px; }
+    .titlebar .controls{ font-size:14px; opacity:.95; }
+    .back-btn{
+      display:none;
+      background:var(--menu);
+      color:#fff;
+      border:none;
+      padding:4px 8px;
+      cursor:pointer;
+      border-radius:3px;
+      font-size:14px;
+    }
+   .menu {
+  background: #527db4;   /* File Edit View Options Help */
+  color: #ffffff;        
+  border-bottom: 1px solid #1a878f;   /* нижняя подводка File Edit.. */
+  padding: 4px 8px;
+}
+    .content{
+      flex:1;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    .profile { padding: 10px; }
+    .profile img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid #2196aa;   /* обводка авы */
+    }
+    .stats {
+      margin: 10px 0;
+      font-size: 14px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .stat-item {
+      margin-right: 15px;
+      text-align: left;
+    }
+    .number {
+      display: block;
+      font-family: "Poppins", sans-serif;
+      font-size: 16px;
+    }
+    .label {
+      display: block;
+      font-size: 12px;
+    }
+    .bio { font-size: 13px; margin-bottom: 10px; }
+    .buttons button {
+      background: #1a878f;   /* following message */
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      margin: 3px;
+      cursor: pointer;
+    }
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:5px;
+      padding:14px;
+    }
+    .gallery img{
+      width:100%;
+      height:110px;
+      object-fit:cover;
+      cursor:pointer;
+      display:block;
+    }
+    .feed{ display:none; padding:8px; }
+    .post {
+  background: radial-gradient(circle at 30% 40%, #fad977 0%, #ddc958 20%, #c9ac2e 60%, #745e16 100%);
+  border: 2px solid var(--border);
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+    .post-head{
+      display:flex;
+      align-items:center;
+      gap:19px;
+      padding:4px;            /*исправить!! на 11*/
+      background:#2e4c68;   /* над постом */
+      border-bottom:1px solid var(--border);
+    }
+    .post-head img{
+      width:30px;
+      height:30px;
+      border-radius:50%;
+      border:1px solid #2196aa;   /* обводка авы в постах */
+      object-fit:cover;
+    }
+    .post-head .uname{
+      font-weight:bold;
+      font-size:20px;
+      text-transform:lowercase;
+    }
+
+    .post-img img{
+      width:100%;
+      height:auto;
+      display:block;
+      object-fit:cover;
+    }
+
+    .post-body{ 
+      padding:8px 10px; 
+      color:var(--muted); 
+      font-size:13px; 
+    }
+    .likes{ 
+      font-family:"Poppins", 
+      sans-serif; font-size:14px; 
+      color:#ffffff;    /* цвет лайков */
+      margin-bottom:6px; 
+    }
+    .caption{ margin-bottom:6px; 
+      color:#000000; }   /* основной текс поста */
+
+
+    /* footer (музыка) — виден всегда */
+   .footer {
+  flex-shrink: 0;        /* фиксируем внизу */
+  background: var(--menu);
+  padding: 6px 10px;
+  color: #ffffff;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  height: 36px;          /* уменьшаем высоту, меньше пустого */
+  box-sizing: border-box;
+}
+    .marquee{
+      overflow:hidden;
+      white-space:nowrap;
+      width:100%;
+    }
+    .marquee span{
+      display:inline-block;
+      padding-left:100%;
+      animation: scroll 14s linear infinite;
+    }
+    @keyframes scroll{
+      from{ transform: translateX(0); }
+      to{ transform: translateX(-100%); }
+    }
+
+    /* адаптивные мелочи */
+    @media (max-width:420px){
+      .window{ height:100vh; }
+      .profile{ padding:10px; }
+      .gallery{ gap:4px; padding:8px; }
+    }
+  </style>
+</head>
+<body> <div class="window" role="application" 
+  aria-label="instagram retro window"> 
+  <div class="titlebar"> 
+    <div class="left"> 
+      <button id="backBtn" 
+      class="back-btn" 
+      title="назад">←</button> 
+      <div class="title">instagram.exe</div> 
+    </div> 
+      <div class="controls">☐ ✕</div> 
+    </div> 
+    <div class="menu">File Edit View Options Help</div> 
+    <div class="content" id="content"> 
+      <div id="profileBlock"> 
+        <div class="profile"> 
+          <div class="profile-row"> 
+            <img src="https://i.pinimg.com/736x/b2/ae/6b/b2ae6bb4dd1d9a3e41a9a044fcc17ae2.jpg" alt="avatar"> <div> 
+              <div class="name">Girl belong to Tony Soprano (yeah!!)</div> 
+              <div class="stats"> 
+                <div class="stat-item"> 
+                  <span class="number">158</span> 
+                  <span class="label">posts</span> 
+                </div> 
+                <div class="stat-item"> 
+                  <span class="number">122</span> 
+                  <span class="label">followers</span> 
+                </div> 
+                <div class="stat-item"> 
+                  <span class="number">321</span> 
+                  <span class="label">following</span> 
+                </div> 
+              </div> 
+            </div> 
+          </div> 
+           <div class="bio">And I just think too much,my orange taste,but love still don't coming.Little unfair.</div>
+          <div class="buttons"> 
+            <button id="followingBtn">following</button> 
+            <button id="messageBtn">message</button> 
+          </div> 
+        </div>
+
+        <div class="gallery" id="galleryBlock" aria-label="gallery">
+          <img src="https://i.pinimg.com/1200x/fe/7e/bf/fe7ebfbaeb3104eb16f3cc458ace910d.jpg" alt="pic2" data-index="0"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+          <img src="https://i.pinimg.com/736x/cf/69/4d/cf694d92e42fe220c35c2b7ab0b136b6.jpg" alt="pic1" data-index="1"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+          <img src="https://i.pinimg.com/736x/c5/4a/e6/c54ae6c6265d1c9faf14b38d5cd0815f.jpg" alt="pic3" data-index="2"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+          <img src="https://i.pinimg.com/474x/4b/dc/22/4bdc223b6fa086a2680c6e43e9dcfe38.jpg" alt="pic4" data-index="3"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+          <img src="https://i.pinimg.com/736x/2b/11/1a/2b111af8938a6592417ec8e177025dad.jpg" alt="pic5" data-index="4"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+          <img src="https://i.pinimg.com/736x/71/ee/43/71ee4376a538eada632a222c32442f34.jpg" alt="pic6" data-index="5"
+               onerror="this.onerror=null;this.src='https://via.placeholder.com/110x110?text=No+img'">
+        </div>
+      </div>
+
+      <!-- FEED (вертикальные посты) -->
+      <div id="feedBlock" class="feed" aria-live="polite"></div>
+    </div>
+
+    <!-- footer: song / marquee -->
+    <div class="footer">
+      <div class="marquee" aria-hidden="false"><span>♫  I love you -  Fontaines D.C. ♫</span></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // данные (исправлен синтаксис — добавлены запятые между элементами)
+      const images = [
+        "https://i.pinimg.com/1200x/fe/7e/bf/fe7ebfbaeb3104eb16f3cc458ace910d.jpg",
+        "https://i.pinimg.com/736x/cf/69/4d/cf694d92e42fe220c35c2b7ab0b136b6.jpg",
+        "https://i.pinimg.com/736x/c5/4a/e6/c54ae6c6265d1c9faf14b38d5cd0815f.jpg",
+        "https://i.pinimg.com/474x/4b/dc/22/4bdc223b6fa086a2680c6e43e9dcfe38.jpg",
+        "https://i.pinimg.com/736x/2b/11/1a/2b111af8938a6592417ec8e177025dad.jpg",
+        "https://i.pinimg.com/736x/71/ee/43/71ee4376a538eada632a222c32442f34.jpg"
+      ];
+      const likes = [47,62,39,72,54,35];
+      const comments = [64,79,23,52,19,21];
+      const times = ["1 day ago","2 days ago","5 days ago","1 week ago","2 weeks ago","4 weeks ago"];
+      const captions = [
+        "there is no saint without a past, no sinner without a future.",
+        "sometimes the light within burns brighter than the one around.",
+        "there is a crackling beauty in destruction.",
+        "not all those who wander are lost.",
+        "nothing glows brighter than the heart awakened to love.",
+        "in the end, we all become stories."
+      ];
+
+      // элементы
+      const feed = document.getElementById('feedBlock');
+      const profileBlock = document.getElementById('profileBlock');
+      const galleryBlock = document.getElementById('galleryBlock');
+      const backBtn = document.getElementById('backBtn');
+      const followingBtn = document.getElementById('followingBtn');
+      const messageBtn = document.getElementById('messageBtn');
+      const content = document.getElementById('content');
+
+      // строим вертикальную ленту (первые сверху)
+      function buildFeed(){
+        feed.innerHTML = '';
+        for(let i = 0; i < images.length; i++){
+          const post = document.createElement('article');
+          post.className = 'post';
+          post.dataset.index = i;
+          post.innerHTML = `
+             <div class="post-head">
+              <img src="https://i.pinimg.com/736x/b2/ae/6b/b2ae6bb4dd1d9a3e41a9a044fcc17ae2.jpg" alt="avatar">
+              <div class="uname">Girl belong to Tony Soprano (yeah!!)</div>
+            </div>
+            <div class="post-img"><img src="${images[i]}" alt="post image"></div>
+            <div class="post-body">
+              <div class="likes">💛 ${likes[i]} &nbsp; • &nbsp; 🗨️ ${comments[i]}</div>
+              <div class="caption"><strong>${captions[i] || ''}</strong></div>
+              <div class="view-comments">view all ${comments[i]} comments</div>
+              <div class="time">${times[i]}</div>
+            </div>
+          `;
+          feed.appendChild(post);
+        }
+      }
+
+      // открыть feed, показать сверху (первый пост) или прокрутить к индексу
+      function openFeed(scrollIndex = 0){
+        buildFeed();
+        profileBlock.style.display = 'none';
+        feed.style.display = 'block';
+        backBtn.style.display = 'inline-block';
+        // сначала сброс прокрутки, затем плавный скролл к элементу
+        content.scrollTop = 0;
+        setTimeout(()=> {
+          const posts = feed.querySelectorAll('.post');
+          if(posts[scrollIndex]){
+            posts[scrollIndex].scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }, 80);
+      }
+
+      function closeFeed(){
+        feed.style.display = 'none';
+        profileBlock.style.display = 'block';
+        backBtn.style.display = 'none';
+        content.scrollTop = 0;
+      }
+
+      // события
+      followingBtn.addEventListener('click', ()=> openFeed(0)); // открыть первый пост сверху
+      backBtn.addEventListener('click', closeFeed);
+      messageBtn.addEventListener('click', ()=> {
+        window.open('https://t.me/belongtosoprano','_blank');
+      });
+
+      // клик по миниатюре — открыть ленту и прокрутить к посту
+      galleryBlock.addEventListener('click', (e)=>{
+        const img = e.target.closest('img');
+        if(!img) return;
+        const idx = Number(img.dataset.index);
+        if(!isNaN(idx)) openFeed(idx);
+      });
+
+      // начальное состояние
+      feed.style.display = 'none';
+      backBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
